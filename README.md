@@ -4,7 +4,7 @@ Prototipo de una plataforma web lúdica de cursos para niños, desarrollado con 
 
 - **Aprendiz:** Darwin Bracho
 - **Curso y mecánica:** (Lectura con Estrellas.)
-- **Aplicación publicada:** (complete con la URL de Render)
+- **Aplicación publicada:** (https://plataforma-ludica-ujma.onrender.com/)
 
 ## Ejecutar en su equipo
 

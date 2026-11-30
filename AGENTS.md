@@ -73,3 +73,8 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 ## Lecciones aprendidas
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
+
+- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (B008).
+- En SQLModel, las listas como `opciones` en `Pregunta` deben declararse con `Field(sa_column=Column(JSON))`, y los modelos deben importarse antes de llamar a `SQLModel.metadata.create_all(motor)`.
+- En `app/db.py`, el argumento `connect_args={"check_same_thread": False}` solo se aplica cuando `DATABASE_URL` comienza por `sqlite`, para mantener compatibilidad con PostgreSQL en Render.
+- En pruebas y carga inicial de Lectura, cada pregunta de comprensión debe tener una única respuesta objetiva sustentada en el cuento, evitando preguntas abiertas ambiguas en opciones múltiples.

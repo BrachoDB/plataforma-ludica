@@ -15,7 +15,7 @@ __pycache__/
 *.sqlite3
 
 # PDF de entrega: se sube al Drive, no al repositorio
-entregas/*.pdf
+entregas/
 
 # Archivos del sistema y del editor
 .DS_Store

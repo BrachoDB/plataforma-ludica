@@ -57,3 +57,11 @@ class Intento(SQLModel, table=True):
         default_factory=ahora_colombia,
         sa_column=Column(DateTime),
     )
+
+
+class Docente(SQLModel, table=True):
+    """Representa la cuenta del docente que gestiona actividades y consulta reportes."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True)
+    hash_contrasena: str

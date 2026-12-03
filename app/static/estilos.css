@@ -258,3 +258,35 @@ h1 {
   gap: 12px;
   margin-top: 16px;
 }
+
+.contenedor-reporte {
+  max-width: 780px;
+}
+
+.buscador-reporte {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  text-align: left;
+}
+
+.tabla-reporte {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-reporte th,
+.tabla-reporte td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e0f0;
+  vertical-align: middle;
+}
+
+.tabla-reporte th {
+  color: var(--morado);
+  font-weight: 700;
+}

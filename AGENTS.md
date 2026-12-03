@@ -78,3 +78,5 @@ Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el
 - En SQLModel, las listas como `opciones` en `Pregunta` deben declararse con `Field(sa_column=Column(JSON))`, y los modelos deben importarse antes de llamar a `SQLModel.metadata.create_all(motor)`.
 - En `app/db.py`, el argumento `connect_args={"check_same_thread": False}` solo se aplica cuando `DATABASE_URL` comienza por `sqlite`, para mantener compatibilidad con PostgreSQL en Render.
 - En pruebas y carga inicial de Lectura, cada pregunta de comprensión debe tener una única respuesta objetiva sustentada en el cuento, evitando preguntas abiertas ambiguas en opciones múltiples.
+- Los campos `datetime` se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia (`timezone(timedelta(hours=-5))`), porque SQLModel rechaza fechas sin zona horaria en otras columnas.
+- Los campos de formulario en rutas FastAPI se reciben con `Annotated[..., Form()]` para cumplir con la regla B008 de Ruff.

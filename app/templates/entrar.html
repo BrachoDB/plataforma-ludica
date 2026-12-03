@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar a la clase - Plataforma lúdica{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <div class="logo" aria-hidden="true">★</div>
+  <h1>Entrar a tu clase</h1>
+  <p class="subtitulo">Escribe el código de 6 letras que te dio tu docente.</p>
+
+  {% if aviso %}
+  <p class="aviso-error" role="alert">{{ aviso }}</p>
+  {% endif %}
+
+  <form class="tarjeta formulario" method="post" action="/entrar">
+    <label class="campo-etiqueta" for="codigo">Código de la clase</label>
+    <input
+      id="codigo"
+      name="codigo"
+      type="text"
+      maxlength="6"
+      required
+      autocomplete="off"
+      placeholder="Ejemplo: LEC301"
+      value="{{ codigo or '' }}"
+      class="campo-texto campo-codigo"
+    >
+    <button type="submit" class="boton boton-principal">Continuar</button>
+  </form>
+
+  <div class="enlaces">
+    <a class="boton" href="/">Volver al inicio</a>
+  </div>
+</main>
+{% endblock %}

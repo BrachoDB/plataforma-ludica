@@ -1,17 +1,12 @@
 """Endpoints REST para la gestión de actividades del curso."""
 
-from typing import Annotated
+from fastapi import APIRouter, HTTPException, status
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlmodel import Session
-
-from app.db import obtener_sesion
 from app.esquemas import ActividadEntrada, ActividadSalida
+from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
-
-SesionDep = Annotated[Session, Depends(obtener_sesion)]
 
 
 @router.get("", response_model=list[ActividadSalida])

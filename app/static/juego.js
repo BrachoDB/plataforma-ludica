@@ -110,9 +110,11 @@
     contenido.innerHTML = "";
     const resumen = document.createElement("div");
     resumen.className = "resumen-final";
+    const estrellas = "★".repeat(intento.estrellas || 1);
     resumen.innerHTML = `
       <h2>¡Actividad completada!</h2>
       <p>Lograste <strong>${intento.aciertos}</strong> de <strong>${intento.total}</strong> aciertos (${intento.porcentaje}%).</p>
+      <p>Estrellas ganadas en este intento: <strong>${estrellas}</strong></p>
       <a class="boton boton-principal" href="/juego">Volver a las actividades</a>
     `;
     contenido.appendChild(resumen);

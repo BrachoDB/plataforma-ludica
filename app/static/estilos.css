@@ -171,3 +171,90 @@ h1 {
 .opcion-tarjeta input {
   accent-color: var(--morado);
 }
+
+.cabecera-nino {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.perfil-nino {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.subtitulo-compacto {
+  margin: 4px 0 0;
+  color: #6b5f80;
+  font-size: 0.95rem;
+}
+
+.lista-actividades {
+  display: grid;
+  gap: 16px;
+}
+
+.actividad-tarjeta {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.actividad-tarjeta h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--morado);
+}
+
+.barra-superior {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.cuento {
+  text-align: left;
+  line-height: 1.6;
+  margin: 14px 0 20px;
+}
+
+.progreso-pregunta {
+  font-weight: 700;
+  color: var(--morado);
+}
+
+.opciones-pregunta {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.opcion-btn {
+  width: 100%;
+  text-align: left;
+}
+
+.retroalimentacion {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.retroalimentacion.correcto {
+  color: #166534;
+}
+
+.retroalimentacion.incorrecto {
+  color: #991b1b;
+}
+
+.resumen-final {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}

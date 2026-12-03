@@ -7,7 +7,7 @@
       <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="56" height="56">
       <div>
         <h1>¡Hola, {{ nino.alias }}!</h1>
-        <p class="subtitulo-compacto">Elige un cuento para leer y responder.</p>
+        <p class="subtitulo-compacto">Total de estrellas: <strong>★ {{ progreso.total }}</strong></p>
       </div>
     </div>
     <form method="post" action="/salir">
@@ -17,8 +17,16 @@
 
   <section class="lista-actividades" aria-label="Actividades del curso">
     {% for actividad in actividades %}
+    {% set est = progreso.estrellas.get(actividad.id | string, 0) %}
     <article class="tarjeta actividad-tarjeta">
       <h2>{{ actividad.orden }}. {{ actividad.titulo }}</h2>
+      <p class="subtitulo-compacto">
+        {% if est > 0 %}
+        Mejores estrellas: {{ "★" * est }}
+        {% else %}
+        Aún sin estrellas
+        {% endif %}
+      </p>
       <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
     </article>
     {% endfor %}

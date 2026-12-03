@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, model_validator
 from app.modelos import Nino
 from app.rutas.dependencias import SesionDep, nino_actual
 from app.servicios import juego as servicio
+from app.servicios import mecanica as servicio_mecanica
 
 router = APIRouter(tags=["Juego"])
 
@@ -85,3 +86,10 @@ def crear_intento(datos: IntentoEntrada, sesion: SesionDep, nino: NinoDep):
             detail="Actividad no encontrada",
         )
     return resultado
+
+
+@router.get("/api/progreso")
+def obtener_progreso(sesion: SesionDep, nino: NinoDep):
+    """Devuelve el progreso del niño autenticado según la mecánica del proyecto."""
+    assert nino.id is not None
+    return servicio_mecanica.progreso(sesion, nino.id)

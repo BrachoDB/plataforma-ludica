@@ -4,6 +4,7 @@ from sqlmodel import Session, select
 
 from app.modelos import Actividad, Intento, Pregunta
 from app.servicios.fechas import ahora_colombia
+from app.servicios.mecanica import al_registrar_intento, estrellas_por_intento
 
 
 def obtener_actividad_para_jugar(sesion: Session, actividad_id: int) -> dict | None:
@@ -72,6 +73,7 @@ def registrar_intento(
     sesion.add(intento)
     sesion.commit()
     sesion.refresh(intento)
+    al_registrar_intento(sesion, nino_id)
     porcentaje = round(aciertos * 100 / total)
     return {
         "id": intento.id,
@@ -79,5 +81,6 @@ def registrar_intento(
         "aciertos": intento.aciertos,
         "total": intento.total,
         "porcentaje": porcentaje,
+        "estrellas": estrellas_por_intento(aciertos, total),
         "fecha": intento.fecha,
     }

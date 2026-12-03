@@ -1,12 +1,18 @@
 """Endpoints REST para autenticación del docente."""
 
-from fastapi import APIRouter, HTTPException, Request, status
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel
 
-from app.rutas.dependencias import SesionDep
+from app.modelos import Docente
+from app.rutas.dependencias import SesionDep, docente_actual
 from app.servicios import docentes as servicio
+from app.servicios import reporte as servicio_reporte
 
 router = APIRouter(tags=["Docente"])
+
+DocenteDep = Annotated[Docente, Depends(docente_actual)]
 
 
 class DocenteIngresoEntrada(BaseModel):
@@ -37,3 +43,13 @@ def ingresar_docente(
 def salir_docente(request: Request):
     """Cierra la sesión del docente."""
     request.session.pop("docente_id", None)
+
+
+@router.get("/api/reporte")
+def obtener_reporte(
+    sesion: SesionDep,
+    _docente: DocenteDep,
+    alias: str | None = None,
+):
+    """Devuelve el reporte de progreso por niño para el docente autenticado."""
+    return servicio_reporte.obtener_reporte(sesion, alias)
